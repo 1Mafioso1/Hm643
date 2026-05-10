@@ -1,0 +1,55 @@
+# Завдання 1
+dictionary = {
+    "apple": "яблуко",
+    "car": "машина",
+    "house": "будинок",
+    "cat": "кіт",
+    "dog": "собака",
+    "sun": "сонце",
+    "moon": "місяць",
+    "flower": "квітка",
+    "book": "книга",
+    "computer": "комп'ютер",
+    "friend": "друг",
+    "family": "родина",
+    "love": "любов",
+    "happy": "щасливий",
+    "sad": "сумний"
+}
+
+word = input("Введіть слово англійською: ").lower()
+
+if word in dictionary:
+    print(f"Переклад: {dictionary[word]}")
+else:
+    print("Слово не знайдено!")
+
+# Завдання 2
+num_friends = int(input("Введіть кількість друзів: "))
+
+my_games = set()
+friends_games = []
+
+print("\nВведіть ваші ігри (через пробіл): ")
+my_games_input = input().split()
+for game in my_games_input:
+    my_games.add(game.lower())
+
+for i in range(num_friends):
+    print(f"\nВведіть ігри друга {i+1} (через пробіл): ")
+    friend_games_input = input().split()
+    friend_games_set = set()
+    for game in friend_games_input:
+        friend_games_set.add(game.lower())
+    friends_games.append(friend_games_set)
+
+common_games = my_games.copy()
+for friend_set in friends_games:
+    common_games = common_games & friend_set
+
+print("\nІгри, в які можуть зіграти всі гравці разом:")
+if common_games:
+    for game in common_games:
+        print(game)
+else:
+    print("Немає спільних ігор для всіх гравців!")
